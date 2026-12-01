@@ -1,0 +1,18 @@
+plugins {
+    id 'application'
+}
+
+repositories { mavenCentral() }
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(libs.versions.java.get().toInteger())
+}
+
+application.mainClass = 'ua.kpi.comsys.vthreads.PerformanceBenchmarkMain'
+
+dependencies {
+    testImplementation libs.junit
+    testRuntimeOnly libs.launcher
+}
+
+tasks.named('test') { useJUnitPlatform() }
